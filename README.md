@@ -1,2 +1,3 @@
-# romantic-mini-game-website-for-eshika-with-5-games-hinglish-letters-and-final-pr
-Exported from Caffeine project: Romantic mini-game website for Eshika with 5 games, Hinglish letters, and final proposal
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

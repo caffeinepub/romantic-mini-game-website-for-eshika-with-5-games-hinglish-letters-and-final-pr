@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Build a romantic website for Eshika (from Dhruv) that does NOT include games; focus on a longer, content-heavy, stand-alone experience (English-only long-form letter-style content) culminating in a proposal.",
+  "architectural_notes": [
+    "Content should be personalized for Eshika (recipient) and Dhruv (sender).",
+    "Letter pages should use a Hindi-English mixed (Hinglish) writing style.",
+    "Remove the mini-games flow and deliver a no-games, content-heavy romantic experience as the primary site experience."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-the-core-website-flow-for-dhruv-to-surprise-eshika-a-start-page-5-playable-games-a-separate-full-page-big-letter-screen-after-each-game-hinglish-text-and-a-final-proposal-page-that-unlocks-only-after-completing-all-5-games",
+      "title": "Create the core website flow for Dhruv to surprise Eshika: a start page, 5 playable games, a separate full-page “big letter” screen after each game (Hinglish text), and a final proposal page that unlocks only after completing all 5 games.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-five-distinct-mini-games-that-can-be-completed-on-desktop-and-mobile-each-with-a-clear-win-condition-and-a-finish-state-that-triggers-the-next-letter-page",
+      "title": "Implement five distinct mini-games that can be completed on desktop and mobile, each with a clear win condition and a “Finish” state that triggers the next letter page.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-five-separate-big-letter-pages-one-after-each-game-containing-large-readable-hinglish-messages-addressed-to-eshika-from-dhruv-with-prominent-typography-and-a-letter-like-layout",
+      "title": "Add five separate “big letter” pages (one after each game) containing large, readable Hinglish messages addressed to Eshika from Dhruv, with prominent typography and a letter-like layout.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-final-proposal-page-that-appears-only-after-all-games-letters-are-completed-with-a-clear-proposal-message-from-dhruv-to-eshika-and-a-celebratory-interaction-e-g-confetti-animation-or-gentle-heart-animation-implemented-entirely-on-the-frontend",
+      "title": "Create a final proposal page that appears only after all games/letters are completed, with a clear proposal message from Dhruv to Eshika and a celebratory interaction (e.g., confetti animation or gentle heart animation) implemented entirely on the frontend.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-track-game-completion-progress-in-the-frontend-so-that-the-site-can-guide-the-user-through-the-intended-sequence-game-1-letter-1-game-5-letter-5-proposal-and-show-a-simple-progress-indicator",
+      "title": "Track game completion progress in the frontend so that the site can guide the user through the intended sequence (Game 1 → Letter 1 → … → Game 5 → Letter 5 → Proposal) and show a simple progress indicator.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-choose-and-apply-a-cohesive-romantic-visual-theme-colors-typography-spacing-and-components-consistently-across-all-pages-avoiding-default-template-styling-and-avoiding-blue-purple-as-the-primary-palette",
+      "title": "Choose and apply a cohesive romantic visual theme (colors, typography, spacing, and components) consistently across all pages, avoiding default/template styling and avoiding blue & purple as the primary palette.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-home-start-page-that-introduces-the-experience-to-eshika-from-dhruv-and-provides-a-single-clear-call-to-action-to-begin-game-1",
+      "title": "Add a simple home/start page that introduces the experience to Eshika (from Dhruv) and provides a single clear call-to-action to begin Game 1.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-place-generated-static-images-under-frontend-public-assets-generated-and-use-them-in-the-ui-e-g-on-the-start-page-and-or-as-subtle-backgrounds-for-letters-proposal",
+      "title": "Place generated static images under frontend/public/assets/generated and use them in the UI (e.g., on the start page and/or as subtle backgrounds for letters/proposal).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-new-separate-long-form-romantic-experience-that-contains-no-games-and-is-accessible-via-a-dedicated-route-e-g-long-this-long-form-experience-must-be-content-heavy-lengthy-and-stand-alone-from-the-existing-5-games-flow",
+      "title": "Add a new, separate long-form romantic experience that contains no games and is accessible via a dedicated route (e.g., \"/long\"). This long-form experience must be content-heavy/lengthy and stand alone from the existing 5-games flow.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-routing-guards-so-the-existing-sequential-progression-redirect-logic-does-not-block-access-to-the-new-long-form-route",
+      "title": "Update routing/guards so the existing sequential progression redirect logic does not block access to the new long-form route.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-global-ui-elements-that-are-specific-to-the-game-flow-e-g-the-progress-indicator-do-not-appear-on-the-long-form-route",
+      "title": "Ensure global UI elements that are specific to the game flow (e.g., the progress indicator) do not appear on the long-form route.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-english-only-user-facing-copy-for-the-long-form-experience-that-is-clearly-from-dhruv-to-eshika-and-is-substantially-longer-than-the-current-start-proposal-text-e-g-multiple-sections-like-how-it-started-favorite-moments-gratitude-what-i-admire-promises-a-closing-note",
+      "title": "Create English-only, user-facing copy for the long-form experience that is clearly from Dhruv to Eshika and is substantially longer than the current start/proposal text (e.g., multiple sections like: how it started, favorite moments, gratitude, what I admire, promises, a closing note).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-clear-navigation-entry-point-to-the-long-form-experience-from-within-the-existing-app-e-g-a-secondary-link-button-on-the-existing-start-page-without-changing-the-primary-call-to-action-for-the-games-flow",
+      "title": "Add a clear navigation entry point to the long-form experience from within the existing app (e.g., a secondary link/button on the existing Start page) without changing the primary call-to-action for the games flow.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-and-use-new-static-images-for-the-long-form-experience-under-frontend-public-assets-generated",
+      "title": "Add and use new static images for the long-form experience under frontend/public/assets/generated.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-sequential-game-based-progression-guard-so-the-app-no-longer-redirects-users-into-game-or-letter-routes-and-ensure-all-remaining-routes-are-accessible-without-completing-games-at-minimum-long-story-story-chapter1-story-chapter5-and-proposal",
+      "title": "Remove the sequential game-based progression guard so the app no longer redirects users into /game* or /letter* routes, and ensure all remaining routes are accessible without completing games (at minimum: '/', '/long', '/story', '/story/chapter1'..'/story/chapter5', and '/proposal').",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-games-and-game-adjacent-navigation-from-the-start-page-and-replace-all-game-related-user-facing-copy-with-english-only-copy-that-describes-a-content-only-romantic-experience-letter-story-and-a-proposal",
+      "title": "Remove games and game-adjacent navigation from the Start page and replace all game-related user-facing copy with English-only copy that describes a content-only romantic experience (letter/story) and a proposal.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-games-ui-layer-from-the-global-layout-by-eliminating-the-progressindicator-or-updating-it-so-it-never-renders-and-remove-any-remaining-game-progress-ui-references-across-the-app",
+      "title": "Remove the games UI layer from the global layout by eliminating the ProgressIndicator (or updating it so it never renders) and remove any remaining game progress UI references across the app.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-proposal-page-so-it-is-english-only-and-does-not-reference-playing-games-or-completing-game-steps",
+      "title": "Update the proposal page so it is English-only and does not reference playing games or completing game steps.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-router-no-longer-imports-or-registers-any-game-routes-game1-5-and-any-letter-routes-that-exist-solely-to-support-the-games-flow-so-the-app-build-does-not-depend-on-the-mini-game-pages",
+      "title": "Ensure the router no longer imports or registers any game routes (/game1..5) and any letter routes that exist solely to support the games flow, so the app build does not depend on the mini-game pages.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-4",
+      "summary": "Create an additional separate romantic website (for Eshika from Dhruv) without any games, and make it lengthy/content-heavy",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Romantic mini-game website for Eshika with 5 games, Hinglish letters, and final proposal",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

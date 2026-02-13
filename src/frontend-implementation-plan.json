@@ -1,0 +1,160 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Remove game-based progression and make the app fully content-based",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "summary": "Remove sequential progression guard so content routes are directly accessible without any game/letter completion state.",
+      "acceptanceCriteria": [
+        "Navigating directly to '/long', '/story', any '/story/chapterX', or '/proposal' does not redirect the user to any '/game*' or '/letter*' route.",
+        "The app has no route-guard logic that depends on game completion state (e.g., no reliance on getNextRequiredStep for routing enforcement)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Remove the rootRoute beforeLoad progression redirect and any imports tied to progression enforcement so all remaining content routes are accessible without completion state."
+        },
+        {
+          "path": "frontend/src/features/progress/useProgress.ts",
+          "operation": "delete",
+          "description": "Remove the progress hook and step-navigation helpers (including getNextRequiredStep) so no routing logic can depend on game completion."
+        },
+        {
+          "path": "frontend/src/features/progress/progressStore.ts",
+          "operation": "delete",
+          "description": "Remove the sessionStorage-based game progress store since the app no longer tracks game completion for access control."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Update the Start page to remove game navigation and present an English-only, content-only romantic experience with clear navigation to letter/story/proposal content.",
+      "acceptanceCriteria": [
+        "The primary Start page call-to-action does not navigate to '/game1' (or any '/game*' route).",
+        "Start page text contains no mention of games and is English-only.",
+        "Start page provides clear navigation to the content experience (e.g., '/long' and/or '/story') and optionally the proposal page if intended."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/StartPage.tsx",
+          "operation": "modify",
+          "description": "Replace game-focused Hinglish copy with English-only content-focused copy; update CTAs to navigate to '/long' and '/story' (and optionally '/proposal') and remove any navigation to '/game*'. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Remove the global game progress UI so no progress indicator or game/letter progress labels render anywhere in the app.",
+      "acceptanceCriteria": [
+        "No progress indicator appears on any route.",
+        "No UI labels like 'Game X of 5', 'Letter X of 5', or 'completed games' are visible anywhere in the app."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Remove ProgressIndicator from the global layout so no progress UI renders on any page."
+        },
+        {
+          "path": "frontend/src/components/ProgressIndicator.tsx",
+          "operation": "delete",
+          "description": "Delete the progress indicator UI component to eliminate any remaining game/letter progress labels. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Make the proposal page English-only and remove any references to playing games or completing game steps while keeping the celebration interaction working.",
+      "acceptanceCriteria": [
+        "All proposal page paragraphs and button labels are English-only.",
+        "Proposal page text contains no references to 'games' or completing game steps.",
+        "The proposal celebration interaction still works (e.g., triggering floating hearts/sparkles)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProposalPage.tsx",
+          "operation": "modify",
+          "description": "Rewrite proposal copy and button labels to be English-only and remove any references to games/steps, keeping the existing celebration trigger behavior intact. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Remove game routes and any letter routes/pages that exist solely to support the games flow so builds do not depend on mini-game pages.",
+      "acceptanceCriteria": [
+        "There are no registered routes for '/game1'..'/game5'.",
+        "App builds without importing game page components.",
+        "If letter pages are retained, they are reachable without any game prerequisites; otherwise they are not registered as routes."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Remove imports and route registrations for '/game1'..'/game5' and any '/letter*' routes so the router only includes the content-based routes (/, /long, /story, /story/chapter1..5, /proposal)."
+        },
+        {
+          "path": "frontend/src/pages/games/Game1Page.tsx",
+          "operation": "delete",
+          "description": "Delete Game 1 page since mini-games are removed."
+        },
+        {
+          "path": "frontend/src/pages/games/Game2Page.tsx",
+          "operation": "delete",
+          "description": "Delete Game 2 page since mini-games are removed."
+        },
+        {
+          "path": "frontend/src/pages/games/Game3Page.tsx",
+          "operation": "delete",
+          "description": "Delete Game 3 page since mini-games are removed."
+        },
+        {
+          "path": "frontend/src/pages/games/Game4Page.tsx",
+          "operation": "delete",
+          "description": "Delete Game 4 page since mini-games are removed."
+        },
+        {
+          "path": "frontend/src/pages/games/Game5Page.tsx",
+          "operation": "delete",
+          "description": "Delete Game 5 page since mini-games are removed."
+        },
+        {
+          "path": "frontend/src/pages/letters/Letter1Page.tsx",
+          "operation": "delete",
+          "description": "Delete Letter 1 page since letter routes tied to the removed games flow are no longer registered."
+        },
+        {
+          "path": "frontend/src/pages/letters/Letter2Page.tsx",
+          "operation": "delete",
+          "description": "Delete Letter 2 page since letter routes tied to the removed games flow are no longer registered."
+        },
+        {
+          "path": "frontend/src/pages/letters/Letter3Page.tsx",
+          "operation": "delete",
+          "description": "Delete Letter 3 page since letter routes tied to the removed games flow are no longer registered."
+        },
+        {
+          "path": "frontend/src/pages/letters/Letter4Page.tsx",
+          "operation": "delete",
+          "description": "Delete Letter 4 page since letter routes tied to the removed games flow are no longer registered."
+        },
+        {
+          "path": "frontend/src/pages/letters/Letter5Page.tsx",
+          "operation": "delete",
+          "description": "Delete Letter 5 page since letter routes tied to the removed games flow are no longer registered."
+        },
+        {
+          "path": "frontend/src/components/LetterLayout.tsx",
+          "operation": "delete",
+          "description": "Delete the letter layout component since letter pages/routes are removed. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/content/letters.ts",
+          "operation": "delete",
+          "description": "Delete the letters content module since letter routes/pages are removed."
+        }
+      ]
+    }
+  ]
+}

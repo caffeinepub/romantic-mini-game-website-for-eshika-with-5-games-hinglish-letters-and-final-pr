@@ -1,0 +1,85 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T07:28:13.734Z",
+  "summary": "Routing was updated to a content-only route tree (/, /long, /story, /story/chapter1..5, /proposal) with no registered /game* routes, and Start/Proposal pages were updated with content-oriented navigation/copy. However, the diff summary indicates the game progression system (progress store/hook and ProgressIndicator behavior tied to game/letter pages) still exists and may still enforce a linear games/letters flow, which conflicts with removing game-based guards and progress UI across the app.",
+  "missing_requirements": [
+    {
+      "id": "REQ-15",
+      "requirement": "Remove the sequential game-based progression guard so the app no longer redirects users into /game* or /letter* routes, and ensure all remaining routes are accessible without completing games (no reliance on getNextRequiredStep for routing enforcement).",
+      "reason": "The diff summary still describes a progress hook that determines the next required step and enforces a linear flow through games and letters, which suggests route-guard/progression enforcement logic still exists.",
+      "evidence": [
+        "frontend/src/features/progress/useProgress.ts",
+        "frontend-file-summaries.txt (useProgress: \"determining the next required step in the sequence, and enforcing the linear flow through games and letters\")"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "requirement": "Remove the games UI layer from the global layout by eliminating the ProgressIndicator (or updating it so it never renders) and remove any remaining game progress UI references across the app.",
+      "reason": "The ProgressIndicator is still described as rendering on game and letter pages and showing game/letter numbers and hearts collected, which violates the requirement that no progress indicator/labels appear anywhere.",
+      "evidence": [
+        "frontend/src/components/ProgressIndicator.tsx",
+        "frontend-file-summaries.txt (ProgressIndicator: \"displaying current game/letter number... remaining visible on all game and letter pages\")"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Mini-game pages and mechanics remain implemented/maintained (Game1..Game5), including multiple interactive game types and unlock flows to letters.",
+      "reason": "BuildRequest explicitly aims to remove the games flow and not add/maintain interactive game mechanics; yet the diff summary indicates the game pages are still present and described in detail.",
+      "evidence": [
+        "frontend/src/pages/games/Game1Page.tsx",
+        "frontend/src/pages/games/Game2Page.tsx",
+        "frontend/src/pages/games/Game3Page.tsx",
+        "frontend/src/pages/games/Game4Page.tsx",
+        "frontend/src/pages/games/Game5Page.tsx",
+        "frontend-file-summaries.txt (descriptions of all five games)"
+      ]
+    },
+    {
+      "description": "Letter pages and letter content still structured around the games flow (letters leading to the next game; Hinglish letter content store).",
+      "reason": "The request is to make the experience fully content-based and remove game-adjacent flow; the diff summary still describes letters that continue to specific game routes and a Hinglish letter store that appears tied to the prior game/letter sequence.",
+      "evidence": [
+        "frontend/src/pages/letters/Letter1Page.tsx",
+        "frontend/src/pages/letters/Letter2Page.tsx",
+        "frontend/src/pages/letters/Letter3Page.tsx",
+        "frontend/src/pages/letters/Letter4Page.tsx",
+        "frontend/src/pages/letters/Letter5Page.tsx",
+        "frontend/src/content/letters.ts",
+        "frontend-file-summaries.txt (letters: \"continue button navigating to Game 2/3/4/5\")"
+      ]
+    },
+    {
+      "description": "Game progress tracking system retained (session-storage completion state for 5 games).",
+      "reason": "Not requested for a content-only experience; retaining game progress state is game-adjacent functionality.",
+      "evidence": [
+        "frontend/src/features/progress/progressStore.ts",
+        "frontend-file-summaries.txt (progressStore: \"tracking... completion state for all 5 games\")"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/components/LetterLayout.tsx",
+    "frontend/src/components/ProgressIndicator.tsx",
+    "frontend/src/content/letters.ts",
+    "frontend/src/features/progress/progressStore.ts",
+    "frontend/src/features/progress/useProgress.ts",
+    "frontend/src/pages/ProposalPage.tsx",
+    "frontend/src/pages/StartPage.tsx",
+    "frontend/src/pages/games/Game1Page.tsx",
+    "frontend/src/pages/games/Game2Page.tsx",
+    "frontend/src/pages/games/Game3Page.tsx",
+    "frontend/src/pages/games/Game4Page.tsx",
+    "frontend/src/pages/games/Game5Page.tsx",
+    "frontend/src/pages/letters/Letter1Page.tsx",
+    "frontend/src/pages/letters/Letter2Page.tsx",
+    "frontend/src/pages/letters/Letter3Page.tsx",
+    "frontend/src/pages/letters/Letter4Page.tsx",
+    "frontend/src/pages/letters/Letter5Page.tsx",
+    "project_state.json"
+  ]
+}

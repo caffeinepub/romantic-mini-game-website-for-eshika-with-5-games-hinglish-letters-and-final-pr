@@ -1,0 +1,129 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-13T07:28:13.737Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 5,
+    "implemented": 5,
+    "items": [
+      {
+        "id": "REQ-15",
+        "summary": "Remove the sequential game-based progression guard so the app no longer redirects users into /game* or /letter* routes, and ensure all remaining routes are accessible without completing games (at minimum: '/', '/long', '/story', '/story/chapter1'..'/story/chapter5', and '/proposal').",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/features/progress/useProgress.ts",
+          "frontend/src/features/progress/progressStore.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/features/progress/useProgress.ts",
+          "frontend/src/features/progress/progressStore.ts"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Remove games and game-adjacent navigation from the Start page and replace all game-related user-facing copy with English-only copy that describes a content-only romantic experience (letter/story) and a proposal.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/StartPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/StartPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Remove the games UI layer from the global layout by eliminating the ProgressIndicator (or updating it so it never renders) and remove any remaining game progress UI references across the app.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/components/ProgressIndicator.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/AppLayout.tsx",
+          "frontend/src/components/ProgressIndicator.tsx"
+        ]
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Update the proposal page so it is English-only and does not reference playing games or completing game steps.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ProposalPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ProposalPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-19",
+        "summary": "Ensure the router no longer imports or registers any game routes (/game1..5) and any letter routes that exist solely to support the games flow, so the app build does not depend on the mini-game pages.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/games/Game1Page.tsx",
+          "frontend/src/pages/games/Game2Page.tsx",
+          "frontend/src/pages/games/Game3Page.tsx",
+          "frontend/src/pages/games/Game4Page.tsx",
+          "frontend/src/pages/games/Game5Page.tsx",
+          "frontend/src/pages/letters/Letter1Page.tsx",
+          "frontend/src/pages/letters/Letter2Page.tsx",
+          "frontend/src/pages/letters/Letter3Page.tsx",
+          "frontend/src/pages/letters/Letter4Page.tsx",
+          "frontend/src/pages/letters/Letter5Page.tsx",
+          "frontend/src/components/LetterLayout.tsx",
+          "frontend/src/content/letters.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/games/Game1Page.tsx",
+          "frontend/src/pages/games/Game2Page.tsx",
+          "frontend/src/pages/games/Game3Page.tsx",
+          "frontend/src/pages/games/Game4Page.tsx",
+          "frontend/src/pages/games/Game5Page.tsx",
+          "frontend/src/pages/letters/Letter1Page.tsx",
+          "frontend/src/pages/letters/Letter2Page.tsx",
+          "frontend/src/pages/letters/Letter3Page.tsx",
+          "frontend/src/pages/letters/Letter4Page.tsx",
+          "frontend/src/pages/letters/Letter5Page.tsx",
+          "frontend/src/components/LetterLayout.tsx",
+          "frontend/src/content/letters.ts"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/components/LetterLayout.tsx",
+    "frontend/src/components/ProgressIndicator.tsx",
+    "frontend/src/content/letters.ts",
+    "frontend/src/features/progress/progressStore.ts",
+    "frontend/src/features/progress/useProgress.ts",
+    "frontend/src/pages/ProposalPage.tsx",
+    "frontend/src/pages/StartPage.tsx",
+    "frontend/src/pages/games/Game1Page.tsx",
+    "frontend/src/pages/games/Game2Page.tsx",
+    "frontend/src/pages/games/Game3Page.tsx",
+    "frontend/src/pages/games/Game4Page.tsx",
+    "frontend/src/pages/games/Game5Page.tsx",
+    "frontend/src/pages/letters/Letter1Page.tsx",
+    "frontend/src/pages/letters/Letter2Page.tsx",
+    "frontend/src/pages/letters/Letter3Page.tsx",
+    "frontend/src/pages/letters/Letter4Page.tsx",
+    "frontend/src/pages/letters/Letter5Page.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

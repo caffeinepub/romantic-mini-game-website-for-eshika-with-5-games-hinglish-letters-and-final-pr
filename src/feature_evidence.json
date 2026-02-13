@@ -1,0 +1,110 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-remove-the-sequential-game-based-progression-guard-so-the-app-no-longer-redirects-users-into-game-or-letter-routes-and-ensure-all-remaining-routes-are-accessible-without-completing-games-at-minimum-long-story-story-chapter1-story-chapter5-and-proposal",
+      "featureTitle": "Remove the sequential game-based progression guard so the app no longer redirects users into /game* or /letter* routes, and ensure all remaining routes are accessible without completing games (at minimum: '/', '/long', '/story', '/story/chapter1'..'/story/chapter5', and '/proposal').",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/progress/progressStore.ts",
+        "frontend/src/features/progress/useProgress.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-remove-games-and-game-adjacent-navigation-from-the-start-page-and-replace-all-game-related-user-facing-copy-with-english-only-copy-that-describes-a-content-only-romantic-experience-letter-story-and-a-proposal",
+      "featureTitle": "Remove games and game-adjacent navigation from the Start page and replace all game-related user-facing copy with English-only copy that describes a content-only romantic experience (letter/story) and a proposal.",
+      "files": [
+        "frontend/src/pages/StartPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-remove-the-games-ui-layer-from-the-global-layout-by-eliminating-the-progressindicator-or-updating-it-so-it-never-renders-and-remove-any-remaining-game-progress-ui-references-across-the-app",
+      "featureTitle": "Remove the games UI layer from the global layout by eliminating the ProgressIndicator (or updating it so it never renders) and remove any remaining game progress UI references across the app.",
+      "files": [
+        "frontend/src/components/AppLayout.tsx",
+        "frontend/src/components/ProgressIndicator.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-proposal-page-so-it-is-english-only-and-does-not-reference-playing-games-or-completing-game-steps",
+      "featureTitle": "Update the proposal page so it is English-only and does not reference playing games or completing game steps.",
+      "files": [
+        "frontend/src/pages/ProposalPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-router-no-longer-imports-or-registers-any-game-routes-game1-5-and-any-letter-routes-that-exist-solely-to-support-the-games-flow-so-the-app-build-does-not-depend-on-the-mini-game-pages",
+      "featureTitle": "Ensure the router no longer imports or registers any game routes (/game1..5) and any letter routes that exist solely to support the games flow, so the app build does not depend on the mini-game pages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/LetterLayout.tsx",
+        "frontend/src/content/letters.ts",
+        "frontend/src/pages/games/Game1Page.tsx",
+        "frontend/src/pages/games/Game2Page.tsx",
+        "frontend/src/pages/games/Game3Page.tsx",
+        "frontend/src/pages/games/Game4Page.tsx",
+        "frontend/src/pages/games/Game5Page.tsx",
+        "frontend/src/pages/letters/Letter1Page.tsx",
+        "frontend/src/pages/letters/Letter2Page.tsx",
+        "frontend/src/pages/letters/Letter3Page.tsx",
+        "frontend/src/pages/letters/Letter4Page.tsx",
+        "frontend/src/pages/letters/Letter5Page.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

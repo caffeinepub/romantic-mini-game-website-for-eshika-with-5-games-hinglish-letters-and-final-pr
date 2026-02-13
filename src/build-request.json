@@ -1,0 +1,109 @@
+{
+  "kind": "build_request",
+  "title": "Remove the games flow and make the experience fully content-based",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-15",
+      "text": "Remove the sequential game-based progression guard so the app no longer redirects users into /game* or /letter* routes, and ensure all remaining routes are accessible without completing games (at minimum: '/', '/long', '/story', '/story/chapter1'..'/story/chapter5', and '/proposal').",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Why are u including games\nMake it without gamess"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Navigating directly to '/long', '/story', any '/story/chapterX', or '/proposal' does not redirect the user to any '/game*' or '/letter*' route.",
+        "The app has no route-guard logic that depends on game completion state (e.g., no reliance on getNextRequiredStep for routing enforcement)."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Remove games and game-adjacent navigation from the Start page and replace all game-related user-facing copy with English-only copy that describes a content-only romantic experience (letter/story) and a proposal.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Why are u including games\nMake it without gamess"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The primary Start page call-to-action does not navigate to '/game1' (or any '/game*' route).",
+        "Start page text contains no mention of games and is English-only.",
+        "Start page provides clear navigation to the content experience (e.g., '/long' and/or '/story') and optionally the proposal page if intended."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Remove the games UI layer from the global layout by eliminating the ProgressIndicator (or updating it so it never renders) and remove any remaining game progress UI references across the app.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Why are u including games\nMake it without gamess"
+        ]
+      },
+      "acceptanceCriteria": [
+        "No progress indicator appears on any route.",
+        "No UI labels like 'Game X of 5', 'Letter X of 5', or 'completed games' are visible anywhere in the app."
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Update the proposal page so it is English-only and does not reference playing games or completing game steps.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Why are u including games\nMake it without gamess"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All proposal page paragraphs and button labels are English-only.",
+        "Proposal page text contains no references to 'games' or completing game steps.",
+        "The proposal celebration interaction still works (e.g., triggering floating hearts/sparkles)."
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Ensure the router no longer imports or registers any game routes (/game1..5) and any letter routes that exist solely to support the games flow, so the app build does not depend on the mini-game pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Why are u including games\nMake it without gamess"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There are no registered routes for '/game1'..'/game5'.",
+        "App builds without importing game page components.",
+        "If letter pages are retained, they are reachable without any game prerequisites; otherwise they are not registered as routes."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (compose them instead).",
+    "Do not edit immutable hook paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx.",
+    "Backend must remain a single Motoko actor; only add migration.mo if state schema upgrades are required."
+  ],
+  "nonGoals": [
+    "Adding new mini-games or any interactive game mechanics.",
+    "Adding third-party authentication beyond Internet Identity.",
+    "Adding external databases or non-Motoko backend services."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}
